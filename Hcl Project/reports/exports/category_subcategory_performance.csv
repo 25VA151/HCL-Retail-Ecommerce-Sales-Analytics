@@ -1,0 +1,18 @@
+category,sub_category,order_count,units_sold,total_sales,total_cost,total_profit,profit_margin_pct,revenue_share_pct
+Technology,Computing,402,1869,1050813.4,748110.0,302703.4,28.81,33.02
+Furniture,Chairs,427,1909,581110.55,351007.0,230103.55,39.6,18.26
+Furniture,Tables,441,2042,488436.85,290443.0,197993.85,40.54,15.35
+Technology,Audio,418,1914,255923.5,130812.0,125111.5,48.89,8.04
+Technology,Accessories,615,2773,153166.29,69725.0,83441.29,54.48,4.81
+Apparel & Lifestyle,Travel,214,1011,140991.25,74814.0,66177.25,46.94,4.43
+Furniture,Storage,206,946,113984.4,60544.0,53440.4,46.88,3.58
+Office Supplies,Appliances,208,916,98905.75,56792.0,42113.75,42.58,3.11
+Apparel & Lifestyle,Bags,209,968,58594.92,25652.0,32942.92,56.22,1.84
+Technology,Peripherals,222,1008,57749.25,24192.0,33557.25,58.11,1.81
+Office Supplies,Paper,229,980,37854.6,20580.0,17274.6,45.63,1.19
+Furniture,Lighting,206,904,37470.4,15820.0,21650.4,57.78,1.18
+Apparel & Lifestyle,Apparel,215,982,29342.4,12569.6,16772.8,57.16,0.92
+Office Supplies,Storage,220,1019,24606.4,9986.2,14620.2,59.42,0.77
+Apparel & Lifestyle,Drinkware,193,888,23240.0,8436.0,14804.0,63.7,0.73
+Office Supplies,Binders,213,970,16850.73,6984.0,9866.73,58.55,0.53
+Office Supplies,Writing,223,936,13041.98,4773.6,8268.380000000001,63.4,0.41

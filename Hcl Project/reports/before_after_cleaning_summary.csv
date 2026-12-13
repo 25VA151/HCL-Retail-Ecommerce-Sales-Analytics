@@ -1,0 +1,15 @@
+Metric,Before_Cleaning,After_Cleaning,Delta
+Row Count,5150.0,4892.0,-258.0
+Column Count,21.0,30.0,9.0
+Total Missing Cells,375.0,0.0,-375.0
+Exact Duplicate Rows,120.0,0.0,-120.0
+"Duplicate (Order ID, Product ID) Keys",150.0,0.0,-150.0
+Negative Sales Rows,46.0,0.0,-46.0
+Zero Sales Rows,12.0,0.0,-12.0
+Invalid Quantity Rows (<= 0),27.0,0.0,-27.0
+Invalid Discount Rows (<0 or >=1),21.0,0.0,-21.0
+Invalid/Unparseable Order Dates,18.0,0.0,-18.0
+Distinct Region Labels,27.0,5.0,-22.0
+Distinct Product Names,93.0,23.0,-70.0
+Total Sales ($),3266168.15,3182082.67,-84085.48
+Total Profit ($),1336343.03,1270842.27,-65500.76

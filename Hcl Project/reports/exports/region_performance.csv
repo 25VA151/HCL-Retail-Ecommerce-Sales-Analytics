@@ -1,0 +1,6 @@
+region,total_orders,unique_customers,units_sold,total_sales,total_profit,profit_margin_pct,revenue_share_pct
+South,1003,521,5744,879169.93,345522.33,39.3,27.63
+West,997,517,5338,739299.48,298898.08,40.43,23.23
+Central,741,439,4102,593534.34,237554.24,40.02,18.65
+East,800,468,4155,571084.67,231415.57,40.52,17.95
+North,508,367,2696,398994.25,157452.05,39.46,12.54

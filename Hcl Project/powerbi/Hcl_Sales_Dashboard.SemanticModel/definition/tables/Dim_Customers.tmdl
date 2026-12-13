@@ -1,0 +1,34 @@
+table Dim_Customers
+	lineageTag: 05864ab1-5ebf-52b0-969c-82f2bca08527
+
+	column customer_id
+		dataType: string
+		isKey
+		lineageTag: 1cc22b5d-e16b-565f-9066-88c84f2c53f1
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: 55746e89-6bc9-5d9a-bd49-558963336df9
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column segment
+		dataType: string
+		lineageTag: 478c7f39-ab5b-5f9b-b7a4-518612e50a16
+		summarizeBy: none
+		sourceColumn: segment
+
+	partition Dim_Customers = m
+		mode: import
+		source =
+			let
+			    Source = Fact_Sales,
+			    SelectedCols = Table.SelectColumns(Source, {"customer_id", "customer_name", "segment"}),
+			    NullUnknowns = Table.ReplaceValue(SelectedCols, "Unknown Customer", null, Replacer.ReplaceValue, {"customer_name"}),
+			    Sorted = Table.Sort(NullUnknowns, {{"customer_id", Order.Ascending}, {"customer_name", Order.Descending}}),
+			    Deduped = Table.Distinct(Sorted, {"customer_id"}),
+			    RestoredFallback = Table.ReplaceValue(Deduped, null, "Unknown Customer", Replacer.ReplaceValue, {"customer_name"})
+			in
+			    RestoredFallback
