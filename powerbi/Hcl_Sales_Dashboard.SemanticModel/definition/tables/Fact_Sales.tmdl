@@ -1,0 +1,245 @@
+table Fact_Sales
+	lineageTag: d28b9549-9ca6-59af-bedb-f09f806971c8
+
+	column order_id
+		dataType: string
+		lineageTag: f4208941-15be-5ef5-b50f-501990ec523f
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5c29a47a-8605-5591-b5dc-f54a87ac3de2
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column ship_date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 3dd54e26-16d8-59ba-8918-a0a6a3254b0c
+		summarizeBy: none
+		sourceColumn: ship_date
+
+	column order_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1319f251-48bb-5741-a19c-613d9eaf4169
+		summarizeBy: none
+		sourceColumn: order_year
+
+	column order_quarter
+		dataType: string
+		lineageTag: 8dd078ee-03de-5c22-847a-0be658191a53
+		summarizeBy: none
+		sourceColumn: order_quarter
+
+	column order_month
+		dataType: string
+		lineageTag: 4706db8f-7cef-5aef-970f-b2dd936330b4
+		summarizeBy: none
+		sourceColumn: order_month
+
+	column order_month_name
+		dataType: string
+		lineageTag: c1588e92-39b4-5383-aad9-49579b5323d0
+		summarizeBy: none
+		sourceColumn: order_month_name
+
+	column ship_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 761acc78-576a-584e-a181-4ffc22b8be28
+		summarizeBy: average
+		sourceColumn: ship_days
+
+	column delivery_mode
+		dataType: string
+		lineageTag: e55b7c6d-2111-530c-b3f9-281451d92da8
+		summarizeBy: none
+		sourceColumn: delivery_mode
+
+	column payment_method
+		dataType: string
+		lineageTag: a4aef313-fb9b-538b-80fc-2f833449e588
+		summarizeBy: none
+		sourceColumn: payment_method
+
+	column customer_id
+		dataType: string
+		lineageTag: 80057e36-aa63-5936-8e94-9c5d6a7c69b0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+	column customer_name
+		dataType: string
+		lineageTag: ea693277-c1b8-5ba1-9d5b-87f843f0d366
+		summarizeBy: none
+		sourceColumn: customer_name
+
+	column segment
+		dataType: string
+		lineageTag: 5b6540d1-b2f5-5c96-b84c-83b21ec4fcda
+		summarizeBy: none
+		sourceColumn: segment
+
+	column age
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20111
+		summarizeBy: average
+		sourceColumn: age
+
+	column gender
+		dataType: string
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20112
+		summarizeBy: none
+		sourceColumn: gender
+
+	column income
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20113
+		summarizeBy: average
+		sourceColumn: income
+
+	column state
+		dataType: string
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20114
+		summarizeBy: none
+		sourceColumn: state
+
+	column city
+		dataType: string
+		lineageTag: f22eb899-66be-573e-9a88-c3d3f9a10b3b
+		summarizeBy: none
+		sourceColumn: city
+
+	column region
+		dataType: string
+		lineageTag: c25e21fa-b405-5276-bf09-c671fb7107ad
+		summarizeBy: none
+		sourceColumn: region
+
+	column product_id
+		dataType: string
+		lineageTag: e5251204-f844-57a1-9cd8-98f61662c3bd
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category
+		dataType: string
+		lineageTag: d7c9b644-273d-5361-9530-9f5c63345175
+		summarizeBy: none
+		sourceColumn: category
+
+	column product_name
+		dataType: string
+		lineageTag: f9cd9b95-ac2c-512a-be58-6e6f987615fe
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column unit_price
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c9437855-82bb-58d7-843a-73c7b4062003
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: c7b1d4aa-e359-58b5-b371-fe25be33789d
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column discount
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 35d9996b-2c2e-54e6-85eb-58101c4b68fd
+		summarizeBy: average
+		sourceColumn: discount
+
+	column gross_sales
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9b2be0d7-52fe-5a2d-84a8-b5903a8f3fa0
+		summarizeBy: sum
+		sourceColumn: gross_sales
+
+	column discount_amount
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 0b018fa3-1028-5a21-b6e4-2c13ac464c23
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+	column total_sales
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 294e1621-462c-526e-a3a7-284f07450be5
+		summarizeBy: sum
+		sourceColumn: total_sales
+
+	column unit_cost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 63a2a12d-8f0a-5e32-897f-7bd837218be0
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	column total_cost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 43f2c4cf-229d-5a00-8b1e-1d067532578b
+		summarizeBy: sum
+		sourceColumn: total_cost
+
+	column profit
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3b56c695-40cb-5c98-9965-895e0a268259
+		summarizeBy: sum
+		sourceColumn: profit
+
+	column profit_margin_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: d53075a5-6479-5ac1-9be1-68702165cb06
+		summarizeBy: average
+		sourceColumn: profit_margin_pct
+
+	column customer_rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20115
+		summarizeBy: average
+		sourceColumn: customer_rating
+
+	column satisfaction_level
+		dataType: string
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20116
+		summarizeBy: none
+		sourceColumn: satisfaction_level
+
+	column returned
+		dataType: string
+		lineageTag: 1f35a9c1-7840-53a4-8b2f-20a9a3c20117
+		summarizeBy: none
+		sourceColumn: returned
+
+	column data_source
+		dataType: string
+		lineageTag: dd55e62b-6e8d-50eb-8102-851852567e12
+		summarizeBy: none
+		sourceColumn: data_source
+
+	partition Fact_Sales = m
+		mode: import
+		source =
+			let
+			    Source = Csv.Document(File.Contents("C:\Users\HP\Desktop\Hcl Project\data\processed\retail_ecommerce_sales_cleaned.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+			    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+			    TypedColumns = Table.TransformColumnTypes(PromotedHeaders,{{"order_id", type text}, {"order_date", type date}, {"ship_date", type date}, {"order_year", Int64.Type}, {"order_quarter", type text}, {"order_month", type text}, {"order_month_name", type text}, {"ship_days", Int64.Type}, {"delivery_mode", type text}, {"payment_method", type text}, {"customer_id", type text}, {"customer_name", type text}, {"segment", type text}, {"age", Int64.Type}, {"gender", type text}, {"income", Currency.Type}, {"state", type text}, {"city", type text}, {"region", type text}, {"product_id", type text}, {"category", type text}, {"product_name", type text}, {"unit_price", Currency.Type}, {"quantity", Int64.Type}, {"discount", type number}, {"gross_sales", Currency.Type}, {"discount_amount", Currency.Type}, {"total_sales", Currency.Type}, {"unit_cost", Currency.Type}, {"total_cost", Currency.Type}, {"profit", Currency.Type}, {"profit_margin_pct", type number}, {"customer_rating", type number}, {"satisfaction_level", type text}, {"returned", type text}, {"data_source", type text}})
+			in
+			    TypedColumns

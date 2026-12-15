@@ -1,0 +1,56 @@
+table Dim_Products
+	lineageTag: 5cfb94c9-d8d7-5956-9262-ab0222c6ba28
+
+	column product_id
+		dataType: string
+		isKey
+		lineageTag: cd4de540-b4d5-52ed-92c8-47adddd1906d
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column product_name
+		dataType: string
+		lineageTag: 76984781-eb4e-58a1-95ff-f91654fc66fb
+		summarizeBy: none
+		sourceColumn: product_name
+
+	column category
+		dataType: string
+		lineageTag: 15409dbd-9e07-5a48-99b4-d6026173f820
+		summarizeBy: none
+		sourceColumn: category
+
+	column unit_price
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 80e55a5c-445b-522b-9b23-ff8df7d97a1b
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column unit_cost
+		dataType: decimal
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: c585827a-f391-51dc-8d62-e354261cb7a0
+		summarizeBy: none
+		sourceColumn: unit_cost
+
+	hierarchy 'Product Hierarchy'
+		lineageTag: 4cec949c-5033-54fa-97dc-50f554c055ca
+
+		level Category
+			lineageTag: f7556252-7bfb-583b-bc82-1187c53183f6
+			column: category
+
+		level Product
+			lineageTag: 69277463-ffa4-5d8b-b251-7c4bb32dbe4f
+			column: product_name
+
+	partition Dim_Products = m
+		mode: import
+		source =
+			let
+			    Source = Fact_Sales,
+			    SelectedCols = Table.SelectColumns(Source, {"product_id", "product_name", "category", "unit_price", "unit_cost"}),
+			    Deduped = Table.Distinct(SelectedCols, {"product_id"})
+			in
+			    Deduped

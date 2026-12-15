@@ -1,0 +1,127 @@
+table _Measures
+	lineageTag: 2164f7b6-20aa-569c-8b52-0623a6dc4929
+
+	measure 'Total Revenue' = SUM ( 'Fact_Sales'[total_sales] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 2fe0c596-974e-5567-8982-21a5305f152d
+
+	measure 'Total Profit' = SUM ( 'Fact_Sales'[profit] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 95d96d9e-d216-550c-8dcd-93646a318706
+
+	measure 'Total Orders' = DISTINCTCOUNT ( 'Fact_Sales'[order_id] )
+		formatString: #,0
+		lineageTag: 3ac16ff4-052c-5009-8695-f4a3f1539fa0
+
+	measure 'Total Customers' = DISTINCTCOUNT ( 'Fact_Sales'[customer_id] )
+		formatString: #,0
+		lineageTag: 117d8d2c-00a7-5a28-9604-2aca06009400
+
+	measure 'Total Quantity' = SUM ( 'Fact_Sales'[quantity] )
+		formatString: #,0
+		lineageTag: 847bb39c-0d68-5f17-9593-5dead713028d
+
+	measure 'Total Quantity Sold' = [Total Quantity]
+		formatString: #,0
+		lineageTag: 626a4d81-a2ed-528b-9734-570136565b66
+
+	measure 'Profit Margin' = DIVIDE ( [Total Profit], [Total Revenue], 0 )
+		formatString: 0.00%
+		lineageTag: cadcafe5-b0f6-57ba-ad25-b41099ef1932
+
+	measure 'Gross Revenue' = SUM ( 'Fact_Sales'[gross_sales] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 601bcf7b-1076-5e18-ac82-7f585574d295
+
+	measure 'Total Cost' = SUM ( 'Fact_Sales'[total_cost] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 3d7b4cd3-3810-550f-9b2c-3833443fb322
+
+	measure 'Total Discount Given' = SUM ( 'Fact_Sales'[discount_amount] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 9754a379-1469-583d-b5ec-6bb8d36138cb
+
+	measure 'Average Discount %' = AVERAGE ( 'Fact_Sales'[discount] )
+		formatString: 0.00%
+		lineageTag: 8dd575cb-d067-51e7-84bb-042634604480
+
+	measure 'Average Order Value (AOV)' = DIVIDE ( [Total Revenue], [Total Orders], 0 )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f758e19b-9a85-5b9b-907d-6d9fc4d07250
+
+	measure 'Avg Shipping Lead Time (Days)' = AVERAGE ( 'Fact_Sales'[ship_days] )
+		formatString: 0.00
+		lineageTag: cbbbef38-5c0e-53a1-9275-24d2c489aa45
+
+	measure 'Revenue LY' = CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Dim_Date'[Date] ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f70f4d49-96c1-52ae-a69b-2f91c27dcd8f
+
+	measure 'YoY Revenue Variance' = [Total Revenue] - [Revenue LY]
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 39b63e35-9feb-5f9d-b005-dbd6fac9ee0d
+
+	measure 'YoY Revenue Growth %' = DIVIDE ( [Total Revenue] - [Revenue LY], [Revenue LY], BLANK () )
+		formatString: 0.00%
+		lineageTag: 1bfda356-f8e5-5c57-bacc-ee4149f865cf
+
+	measure 'Profit LY' = CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( 'Dim_Date'[Date] ) )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4c370740-cab1-5130-bedd-704758cd6e10
+
+	measure 'YoY Profit Growth %' = DIVIDE ( [Total Profit] - [Profit LY], [Profit LY], BLANK () )
+		formatString: 0.00%
+		lineageTag: a636c671-bf91-54ab-b0e9-bd98bc99a7d2
+
+	measure 'Revenue MoM Variance' = VAR PrevMonthRev = CALCULATE ( [Total Revenue], DATEADD ( 'Dim_Date'[Date], -1, MONTH ) ) RETURN [Total Revenue] - PrevMonthRev
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 25dd8e44-b181-5a73-a2a2-b58bd82c655c
+
+	measure 'Revenue MoM Growth %' = VAR PrevMonthRev = CALCULATE ( [Total Revenue], DATEADD ( 'Dim_Date'[Date], -1, MONTH ) ) RETURN DIVIDE ( [Total Revenue] - PrevMonthRev, PrevMonthRev, BLANK () )
+		formatString: 0.00%
+		lineageTag: 2c00150e-e901-554d-bc68-baaa13b55d54
+
+	measure 'YTD Revenue' = TOTALYTD ( [Total Revenue], 'Dim_Date'[Date] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 109457e4-3ef8-5f17-9753-2149042aa6b9
+
+	measure 'YTD Profit' = TOTALYTD ( [Total Profit], 'Dim_Date'[Date] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: a96695ab-a330-567b-a2e0-f346bdfdc7f6
+
+	measure 'Revenue Share %' = DIVIDE ( [Total Revenue], CALCULATE ( [Total Revenue], ALLSELECTED ( 'Fact_Sales' ) ), 0 )
+		formatString: 0.00%
+		lineageTag: d437d008-9147-5a9c-8fa9-307e87a54488
+
+	measure 'Product Revenue Rank' = RANKX ( ALLSELECTED ( 'Dim_Products'[product_name] ), [Total Revenue], , DESC, DENSE )
+		formatString: 0
+		lineageTag: f08fa7b9-caff-5701-ac67-43c45c6fbb6c
+
+	measure 'Customer Revenue Rank' = RANKX ( ALLSELECTED ( 'Dim_Customers'[customer_name] ), [Total Revenue], , DESC, DENSE )
+		formatString: 0
+		lineageTag: a0221dae-beea-52c4-9a1d-cde2674d7059
+
+	measure 'Is Top 10 Product' = IF ( [Product Revenue Rank] <= 10, 1, 0 )
+		formatString: 0
+		lineageTag: 501978d9-9e68-5d26-98f4-e04b40dd51ca
+
+	measure 'Is Top 10 Customer' = IF ( [Customer Revenue Rank] <= 10, 1, 0 )
+		formatString: 0
+		lineageTag: f4cae77b-65cb-5068-b986-082d68809d6d
+
+	measure 'Profit Margin Status Color' = SWITCH ( TRUE (), [Profit Margin] >= 0.45, "#1B9E77", [Profit Margin] >= 0.35, "#2B5C8F", "#D95F02" )
+		lineageTag: 0e36046b-00f3-5578-acde-65b76133784d
+
+	measure 'Selected Filters Subtitle' = VAR SelRegion = IF ( ISFILTERED ( 'Fact_Sales'[region] ), CONCATENATEX ( VALUES ( 'Fact_Sales'[region] ), 'Fact_Sales'[region], ", " ), "All Regions" ) VAR SelCat = IF ( ISFILTERED ( 'Dim_Products'[category] ), CONCATENATEX ( VALUES ( 'Dim_Products'[category] ), 'Dim_Products'[category], ", " ), "All Categories" ) RETURN "Region: " & SelRegion & "  |  Category: " & SelCat
+		lineageTag: d83806fa-86fb-5431-a8b3-07dde8001be0
+
+	column DummyColumn
+		dataType: string
+		isHidden
+		lineageTag: c50380d6-3b94-50ac-bc65-903071f52e3b
+		summarizeBy: none
+		sourceColumn: DummyColumn
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("DummyColumn", "")

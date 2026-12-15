@@ -1,0 +1,11 @@
+relationship 8bded131-9631-5537-9e2b-e8147685ad63
+	fromColumn: Fact_Sales.order_date
+	toColumn: Dim_Date.Date
+
+relationship 5d2b9365-124d-592c-871c-6bb4b5b2d307
+	fromColumn: Fact_Sales.customer_id
+	toColumn: Dim_Customers.customer_id
+
+relationship 66caad95-2928-5027-be33-bdadf995f1a5
+	fromColumn: Fact_Sales.product_id
+	toColumn: Dim_Products.product_id

@@ -1,0 +1,2 @@
+# Track large Power BI binary files with Git LFS when generated
+*.pbix filter=lfs diff=lfs merge=lfs -text

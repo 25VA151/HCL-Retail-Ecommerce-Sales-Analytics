@@ -1,0 +1,42 @@
+# Python cache & environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Secrets, credentials & private configs
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+kaggle.json
+*credentials*.json
+*secret*
+local_config.*
+
+# Logs, SQL*Loader bad files & temporary files
+*.log
+*.bad
+*.tmp
+*.temp
+*.bak
+~$*
+
+# Power BI local cache & personal settings
+**/.pbi/localSettings.json
+**/*.abf
+**/SecurityBindings
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
